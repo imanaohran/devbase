@@ -106,19 +106,46 @@ const PRODUCT_CATEGORIES = [
   },
 ];
 
-const PROJECTS = [
-  { name: "Lads Burger", type: "Mobile App", region: "EU" },
-  { name: "Carpet Service App", type: "Mobile App", region: "EU" },
-  { name: "NouNou POS", type: "POS System", region: "Middle East" },
-  { name: "FK Željezničar", type: "Mobile App", region: "EU" },
-  { name: "Salona Yachts", type: "Website", region: "EU" },
-  { name: "Vibratech", type: "Website", region: "EU" },
-  { name: "General-Logistic", type: "Website", region: "EU" },
-  { name: "Paphos Realty", type: "Website", region: "Middle East" },
-  { name: "Sport Centar", type: "Website + App", region: "EU" },
-  { name: "reprezentacija.ba", type: "Mobile App", region: "EU" },
-  { name: "Rutmap", type: "Delivery App", region: "EU" },
-  { name: "Spazio Caffe", type: "POS + App", region: "EU" },
+type PortfolioFilter = "All" | "App" | "Web";
+
+const PROJECTS: { name: string; type: string; filter: PortfolioFilter; img: string; url?: string }[] = [
+  { name: "Lads Burger", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/LadsBurger.png" },
+  { name: "Carpet Service App", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/Nodi.png" },
+  { name: "Ordering", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/Ordering.png" },
+  { name: "Clean App", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/CleanApp.png" },
+  { name: "NouNou POS", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/NouNouPos.png" },
+  { name: "NouNou Operation", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/NouNouOperation.png" },
+  { name: "NouNou Delivery", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/NouNouDelivery.png" },
+  { name: "reprezentacija.ba", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/reprezentacija.ba.jpg", url: "https://play.google.com/store/apps/details?id=com.reprezentacijaba/" },
+  { name: "Sport Centar App", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/sportcentar.jpg", url: "https://play.google.com/store/apps/details?id=ba.scsport" },
+  { name: "Rutmap", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/rutmap.png" },
+  { name: "Spazio Caffe", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/spazio.png" },
+  { name: "FK Željezničar", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/zeljoapp.png", url: "https://play.google.com/store/apps/details?id=ba.fkzeljeznicar" },
+  { name: "Tap the Ball", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/taptheball.png" },
+  { name: "Domaćica.com", type: "Mobile App", filter: "App", img: "https://devbase.ba/images/portfolio/domacica.png" },
+  { name: "LuxLed d.o.o.", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/luxled.png", url: "https://www.luxled.ba/" },
+  { name: "The Towels", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/thetowels.png", url: "https://www.the-towels.com/" },
+  { name: "General-Logistic", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/generallogistic.png", url: "http://www.general-logistic.ba/" },
+  { name: "Salona Yachts", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/salonayachts.png", url: "http://www.salonayachts.com/" },
+  { name: "My Business Support", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/mybusinesssupport.png", url: "http://www.mybusiness-support.com/" },
+  { name: "BPI", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/bpi.png", url: "http://www.bpi.ba/" },
+  { name: "Sport Centar Web", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/scsport_web.png", url: "http://www.scsport.ba/" },
+  { name: "Al Hayat", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/alhayat.png", url: "https://www.alhayat.ba/" },
+  { name: "Avia Global LLC", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/aviaglobal.png", url: "https://www.aviagloballlc.net/" },
+  { name: "Rai-See", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/rai-see.png", url: "http://www.rai-see.org/" },
+  { name: "Vibratech", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/vibratech.png" },
+  { name: "Pineto", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/pineto.png", url: "http://pineto.ba" },
+  { name: "Telefoni", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/telefoni.png", url: "http://www.telefoni.ba/" },
+  { name: "Inter Club Fedeli", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/interclubfedeli.png" },
+  { name: "Wutabout", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/wutabout.png" },
+  { name: "Prevent", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/prevent.png", url: "http://www.prevent.ba/" },
+  { name: "Adverco", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/adverco.png", url: "http://www.adverco.com.au/" },
+  { name: "Paphos Realty", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/paphosrealty.png" },
+  { name: "Meundo", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/meundo.png" },
+  { name: "Nunciam", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/nunciam.png" },
+  { name: "Fashion Banks", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/fashionbanks.png" },
+  { name: "I Paid 2 Much 4 That", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/ipaid2much4that.png" },
+  { name: "Coupon Mega", type: "Website", filter: "Web", img: "https://devbase.ba/images/portfolio/couponmega.png" },
 ];
 
 const MARKETS = [
@@ -130,7 +157,7 @@ const MARKETS = [
 const STATS = [
   { value: "50+", label: "Projects" },
   { value: "18", label: "Years Active" },
-  { value: "12", label: "Team Members" },
+  { value: "30+", label: "Happy Clients" },
   { value: "3", label: "Continents" },
 ];
 
@@ -168,6 +195,7 @@ function MarqueeTicker() {
 
 export default function Index() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [portfolioFilter, setPortfolioFilter] = useState<PortfolioFilter>("All");
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
@@ -507,64 +535,62 @@ export default function Index() {
             </h2>
           </motion.div>
 
-          {/* Two featured images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-            {[
-              {
-                img: "https://images.unsplash.com/photo-1758691737124-05c5bffe46f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800&q=80",
-                title: "Mobile Applications",
-                sub: "iOS, Android & React Native",
-              },
-              {
-                img: "https://images.unsplash.com/photo-1758691737212-3eebbc8f84ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800&q=80",
-                title: "Web Platforms",
-                sub: "Full-stack enterprise & commercial",
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-                className="relative rounded-2xl overflow-hidden group cursor-default"
+          {/* Filter tabs */}
+          <div className="flex items-center gap-2 mb-10">
+            {(["All", "App", "Web"] as PortfolioFilter[]).map((f) => (
+              <button
+                key={f}
+                onClick={() => setPortfolioFilter(f)}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer ${
+                  portfolioFilter === f
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card border border-border text-muted-foreground hover:border-primary/40"
+                }`}
               >
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent flex items-end p-6">
-                  <div>
-                    <p className="text-white font-extrabold text-xl" style={{ fontFamily: "Syne, sans-serif" }}>{item.title}</p>
-                    <p className="text-white/70 text-sm mt-0.5">{item.sub}</p>
-                  </div>
-                </div>
-              </motion.div>
+                {f === "All" ? `All (${PROJECTS.length})` : f === "App" ? `Apps (${PROJECTS.filter((p) => p.filter === "App").length})` : `Web (${PROJECTS.filter((p) => p.filter === "Web").length})`}
+              </button>
             ))}
           </div>
 
-          {/* Project list */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {PROJECTS.map((p, i) => (
+          {/* Portfolio image grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {PROJECTS.filter((p) => portfolioFilter === "All" || p.filter === portfolioFilter).map((p, i) => (
               <motion.div
                 key={p.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.05, ease: "easeOut" }}
-                className="group flex items-center justify-between bg-card border border-border rounded-xl px-5 py-4 hover:border-primary/40 hover:shadow-sm transition cursor-default"
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35, delay: i * 0.03, ease: "easeOut" }}
+                className="group relative rounded-xl overflow-hidden border border-border bg-card aspect-[4/3] cursor-default"
               >
-                <div>
-                  <div className="font-semibold text-sm">{p.name}</div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-muted-foreground">{p.type}</span>
-                    <span className="text-[10px] font-medium bg-secondary px-1.5 py-0.5 rounded text-muted-foreground">
-                      {p.region}
-                    </span>
-                  </div>
+                <img
+                  src={p.img}
+                  alt={p.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=60";
+                  }}
+                />
+                {/* Overlay on hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                  <p className="text-white font-semibold text-sm leading-tight">{p.name}</p>
+                  <p className="text-white/70 text-xs mt-0.5">{p.type}</p>
+                  {p.url && (
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-2 inline-flex items-center gap-1 text-xs text-white/80 hover:text-white transition"
+                    >
+                      View <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  )}
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition shrink-0" />
+                {/* Category badge */}
+                <span className="absolute top-2 right-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/50 text-white backdrop-blur-sm">
+                  {p.filter}
+                </span>
               </motion.div>
             ))}
           </div>
@@ -632,8 +658,8 @@ export default function Index() {
             <p className="text-muted-foreground text-sm mb-6">Founded by <span className="font-semibold text-foreground">Inas Suljic</span></p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               Devbase was founded by Inas Suljic with over two decades of software engineering experience.
-              Since 2006, we have grown from a boutique consultancy into a team of 12 specialized
-              engineers delivering complex software products to clients across three continents.
+              Since 2006, we have grown from a boutique consultancy into a specialized team
+              delivering complex software products to clients across three continents.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
               Based in Visoko, Bosnia and Herzegovina, we combine deep technical expertise
@@ -688,8 +714,8 @@ export default function Index() {
             />
             {/* Floating badges */}
             <div className="absolute bottom-6 left-6 bg-white border border-border rounded-xl px-5 py-4 shadow-lg">
-              <div className="text-2xl font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif" }}>12</div>
-              <div className="text-xs text-muted-foreground">Team Members</div>
+              <div className="text-2xl font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif" }}>30+</div>
+              <div className="text-xs text-muted-foreground">Happy Clients</div>
             </div>
             <div className="absolute top-6 right-6 bg-primary text-primary-foreground rounded-xl px-4 py-3 shadow-lg">
               <div className="text-xl font-extrabold" style={{ fontFamily: "Syne, sans-serif" }}>18+</div>
