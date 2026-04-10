@@ -161,8 +161,8 @@ export default function Index() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#07080d]/80 backdrop-blur-lg border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           <a href="#" className="flex items-baseline gap-0 select-none">
-            <span className="text-2xl font-extrabold text-white" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>Dev</span>
-            <span className="text-2xl font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>base</span>
+            <span className="text-2xl font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>//</span>
+            <span className="text-2xl font-extrabold text-white" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>devbase</span>
           </a>
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((l) => (
@@ -624,8 +624,8 @@ export default function Index() {
       <footer className="border-t border-white/[0.06] px-6 md:px-12 py-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <a href="#" className="flex items-baseline gap-0 select-none">
-            <span className="text-lg font-extrabold text-white" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>Dev</span>
-            <span className="text-lg font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>base</span>
+            <span className="text-lg font-extrabold text-primary" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>//</span>
+            <span className="text-lg font-extrabold text-white" style={{ fontFamily: "Syne, sans-serif", letterSpacing: "-0.04em" }}>devbase</span>
           </a>
           <p className="text-xs text-white/25">&copy; {new Date().getFullYear()} Agencija Devbase. All rights reserved.</p>
           <a href="https://devbase.ba" target="_blank" rel="noopener noreferrer"
