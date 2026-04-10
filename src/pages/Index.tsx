@@ -78,9 +78,9 @@ const MARKETS = [
 ];
 
 const STATS = [
-  { value: "50+", label: "Projects Delivered" },
+  { value: "200+", label: "Projects Delivered" },
   { value: "18", label: "Years of Experience" },
-  { value: "30+", label: "Happy Clients" },
+  { value: "80+", label: "Happy Clients" },
   { value: "3", label: "Continents" },
 ];
 
