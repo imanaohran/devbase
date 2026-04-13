@@ -6,6 +6,10 @@ import {
   X,
 } from "lucide-react";
 import { useState, useRef } from "react";
+import { useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api.js";
+import { toast } from "sonner";
+import { ConvexError } from "convex/values";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -140,6 +144,9 @@ function PortfolioScrollRow({ projects, reverse = false }: { projects: typeof PR
 export default function Index() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [portfolioFilter, setPortfolioFilter] = useState<PortfolioFilter>("All");
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const submitRequest = useMutation(api.project_requests.submit);
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
@@ -598,22 +605,69 @@ export default function Index() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!form.name || !form.email || !form.message) {
+                  toast.error("Please fill in all required fields.");
+                  return;
+                }
+                setSubmitting(true);
+                try {
+                  await submitRequest(form);
+                  toast.success("Message sent! We'll get back to you soon.");
+                  setForm({ name: "", email: "", subject: "", message: "" });
+                } catch (err) {
+                  if (err instanceof ConvexError) {
+                    const data = err.data as { message: string };
+                    toast.error(data.message);
+                  } else {
+                    toast.error("Something went wrong. Please try again.");
+                  }
+                } finally {
+                  setSubmitting(false);
+                }
+              }}
               className="lg:col-span-3 space-y-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="text" placeholder="Your name"
-                  className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition" />
-                <input type="email" placeholder="Email address"
-                  className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition" />
+                <input
+                  type="text"
+                  placeholder="Your name *"
+                  value={form.name}
+                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                  required
+                  className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition"
+                />
+                <input
+                  type="email"
+                  placeholder="Email address *"
+                  value={form.email}
+                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  required
+                  className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition"
+                />
               </div>
-              <input type="text" placeholder="What are you building?"
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition" />
-              <textarea rows={5} placeholder="Tell us about your project..."
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition resize-none" />
-              <button type="submit"
-                className="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition cursor-pointer text-sm tracking-wide">
-                Send Message
+              <input
+                type="text"
+                placeholder="What are you building?"
+                value={form.subject}
+                onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition"
+              />
+              <textarea
+                rows={5}
+                placeholder="Tell us about your project... *"
+                value={form.message}
+                onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                required
+                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/50 transition resize-none"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition cursor-pointer text-sm tracking-wide disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {submitting ? "Sending..." : "Send Message"}
               </button>
             </motion.form>
           </div>
