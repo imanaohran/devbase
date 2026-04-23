@@ -5,8 +5,16 @@ import { useConvexAuth, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { usePageSeo } from "@/hooks/use-page-seo.ts";
 
 export default function AuthCallback() {
+  usePageSeo({
+    title: "Signing In | Devbase",
+    description: "Authentication callback page for Devbase.",
+    path: "/auth/callback",
+    robots: "noindex, nofollow, noarchive, nosnippet",
+  });
+
   const navigate = useNavigate();
   const { isAuthenticated: isConvexAuthenticated } = useConvexAuth();
   const updateCurrentUser = useMutation(api.users.updateCurrentUser);

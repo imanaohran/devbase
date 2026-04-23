@@ -11,6 +11,7 @@ import { Inbox, Archive, Eye, Trash2, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import type { Doc, Id } from "@/convex/_generated/dataModel.d.ts";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from "@/components/ui/empty.tsx";
+import { usePageSeo } from "@/hooks/use-page-seo.ts";
 
 type Status = "new" | "read" | "archived";
 
@@ -171,6 +172,13 @@ function AdminInner() {
 }
 
 export default function AdminPage() {
+  usePageSeo({
+    title: "Devbase Admin | Project Requests",
+    description: "Internal Devbase admin page for managing project requests.",
+    path: "/admin",
+    robots: "noindex, nofollow, noarchive, nosnippet",
+  });
+
   return (
     <div className="min-h-screen bg-[#07080d] text-white">
       <div className="max-w-4xl mx-auto px-6 py-16">

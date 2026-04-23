@@ -1,9 +1,16 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button.tsx";
+import { usePageSeo } from "@/hooks/use-page-seo.ts";
 
 export default function NotFound() {
   const location = useLocation();
+  usePageSeo({
+    title: "Page Not Found | Devbase",
+    description: "The page you requested could not be found.",
+    path: location.pathname,
+    robots: "noindex, nofollow, noarchive, nosnippet",
+  });
 
   useEffect(() => {
     console.error(

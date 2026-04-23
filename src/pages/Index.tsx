@@ -10,6 +10,7 @@ import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { toast } from "sonner";
 import { ConvexError } from "convex/values";
+import { usePageSeo } from "@/hooks/use-page-seo.ts";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -142,6 +143,13 @@ function PortfolioScrollRow({ projects, reverse = false }: { projects: typeof PR
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function Index() {
+  usePageSeo({
+    title: "Devbase | Custom Software, CRM, ERP and Mobile Apps",
+    description:
+      "Devbase is a full-stack software agency from Visoko, Bosnia and Herzegovina. We build custom web, mobile, CRM, ERP, POS and delivery solutions for businesses in the USA, Europe and the Middle East.",
+    path: "/",
+  });
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [portfolioFilter, setPortfolioFilter] = useState<PortfolioFilter>("All");
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
